@@ -11,10 +11,10 @@ jobs:
       - name: checkout
         uses: https://github.com/cloudbees-io/checkout@v2
       - name: Build Go app
-        uses: docker://golang:1.22
+        uses: docker://golang:1.27.4
         run: |
           go build -v ./...
       - name: Run tests
-        uses: docker://golang:1.22
+        uses: docker://golang:1.27.4
         run: |
           go test -v ./...
