@@ -33,3 +33,11 @@ jobs:
           registry: index.docker.io
           username: ${{ vars.QUICKSTART_DOCKER_USERNAME }}
           password: ${{ secrets.QUICKSTART_DOCKER_TOKEN }}
+            - name: Push image to registry
+        uses: https://github.com/cloudbees-io/kaniko@v1
+        with:
+            destination: ${{ vars.QUICKSTART_DOCKER_USERNAME }}/my-sample-go-app:1.0.0
+            - name: Push image to registry
+        uses: https://github.com/cloudbees-io/kaniko@v1
+        with:
+            destination: ${{ vars.QUICKSTART_DOCKER_USERNAME }}/my-sample-go-app:1.0.0
