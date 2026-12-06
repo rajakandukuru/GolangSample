@@ -37,3 +37,4 @@ jobs:
         uses: https://github.com/cloudbees-io/kaniko@v1
         with:
           destination: ${{ vars.QUICKSTART_DOCKER_USERNAME }}/my-sample-go-app:1.0.0
+#updated the file
