@@ -1,22 +1,35 @@
+
 apiVersion: automation.cloudbees.io/v1alpha1
 kind: workflow
 name: My workflow
+
 "on":
   push:
     branches:
       - "**"
+
 jobs:
   ci-job:
     steps:
       - name: checkout
         uses: https://github.com/cloudbees-io/checkout@v2
+
       - name: Build Go app
         uses: docker://golang:1.27.4
         run: |
           go build -v ./...
+
       - name: Run tests
         uses: docker://golang:1.27.4
         run: |
           go test -v ./...
+
       - name: Scan with SonarQube bundled action
         uses: https://github.com/cloudbees-io/sonarqube-bundled-sast-scan-code@v1
+
+      - name: Set up Docker Hub registry
+        uses: https://github.com/cloudbees-io/configure-oci-credentials@v1
+        with:
+          registry: index.docker.io
+          username: ${{ vars.QUICKSTART_DOCKER_USERNAME }}
+          password: ${{ secrets.QUICKSTART_DOCKER_TOKEN }}
